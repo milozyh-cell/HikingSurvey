@@ -1,0 +1,36 @@
+# Indentation
+--indent 4
+--tabwidth 4
+--self remove
+
+# Line length
+--maxwidth 120
+--wraparguments before-first
+--wrapcollections before-first
+--wrapparameters before-first
+--wrapconditions before-first
+
+# Spacing and whitespace
+--commas inline
+--hexgrouping 4,8
+--decimalgrouping 3,6
+--ranges spaced
+--typeattributes prev-line
+--stripunusedargs closure-only
+
+
+# File organization
+--header ignore
+--importgrouping alphabetical
+--groupedextension
+
+# Rules
+--rules "blankLinesAroundMark,blankLinesBetweenScopes,consecutiveBlankLines,consecutiveSpaces,elseOnSameLine,hoistPatternLet,indent,organizeDeclarations,preferKeyPath,trailingCommas,redundantFileprivate,redundantGet,redundantInit,redundantLet,redundantLetError,redundantNilInit,redundantObjc,redundantParens,redundantPattern,redundantReturn,redundantSelf,semicolons,spaceAroundBraces,spaceAroundBrackets,spaceAroundGenerics,spaceAroundOperators,spaceInsideBraces,spaceInsideGenerics,spaceInsideParens,strongOutlets,wrapMultilineStatementBraces"
+
+# Swift version
+--swiftversion 6.0
+
+# Excludes
+--exclude Carthage,Pods,DerivedData,build,.build
+
+
