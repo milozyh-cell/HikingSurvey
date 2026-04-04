@@ -10,6 +10,7 @@ import SwiftUI
 struct ContentView: View {
     @State var responses: [Response] = []
     @State private var responseText = ""
+    @FocusState private var textFieldIsFocused: Bool
     
     var scorer = Scorer()
     
@@ -21,15 +22,28 @@ struct ContentView: View {
                 .font(.title)
                 .padding(.top, 24)
             
+            
             ScrollView {
+                ChartView(responses: responses)
+
                 ForEach(responses) { response in
                     ResponseView(response: response)
                 }
             }
             
-            TextField("What do you think about hiking?", text: $responseText)
-                .textFieldStyle(.roundedBorder)
-            
+            HStack {
+                TextField("What do you think about hiking?", text: $responseText, axis: .vertical)
+                    .textFieldStyle(.roundedBorder)
+                    .lineLimit(5)
+                Button("Done") {
+                    guard !responseText.isEmpty else { return }
+                    saveResponse(text: responseText)
+                    responseText = ""
+                    textFieldIsFocused = false
+                }
+                .padding(.horizontal, 4)
+            }
+            .padding(.bottom, 8)
         }
         .onAppear {
             for response in Response.sampleResponses {
